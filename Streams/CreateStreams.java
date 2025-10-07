@@ -11,7 +11,8 @@ public class CreateStreams {
         Stream<Integer> streamFromList = list.stream();
 
         // 2. From an Array
-        Stream<String> streamFromArray = Stream.of("A", "B", "C");
+       String [] arr ={"gaurav","rahul","mahi","muksesh"};
+        var stream = Arrays.stream(arr);
 
         // 3. Using Stream.of()
         Stream<Integer> directStream = Stream.of(10, 20, 30);
