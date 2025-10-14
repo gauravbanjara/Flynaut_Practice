@@ -5,7 +5,7 @@ import java.util.Arrays;
 public class AnagramString {
     public static void main(String[] args) {
         String str1 = "silent";
-        String str2 = "listenj";
+        String str2 = "listen";
 
         if (str1.length() != str2.length()) {
             System.out.println(false);

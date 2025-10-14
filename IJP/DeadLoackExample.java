@@ -26,6 +26,7 @@ public class DeadLoackExample {
              }
          }
      }
+
     private static class myThread2 extends Thread{
          @Override
         public void run() {
