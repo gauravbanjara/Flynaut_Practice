@@ -26,7 +26,7 @@ public class RemoveDuplicateformString {
                 result.append(ch);
             }
         }
-        System.out.println(result.toString());
+        System.out.println(result);
         RemoveDuplicate(str);
     }
 }
