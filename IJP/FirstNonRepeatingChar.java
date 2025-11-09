@@ -1,39 +1,26 @@
 package IJP;
 
-import java.util.HashMap;
-
 public class FirstNonRepeatingChar {
     public static void firstNonRepeatingCharWithoutCF(String str) {
-        char [] arr = str.toCharArray();
-        for (int i = 0; i <= arr.length-2 ; i++) {
+        char[] arr = str.toCharArray();
+        for (int i = 0; i < arr.length; i++) {
             int count = 0;
-            for (int j = i+1; j <= arr.length-1 ; j++) {
-                if (arr[i] == arr[j]){
-                        count++;
+            for (int j = 0; j < arr.length; j++) {
+                if (arr[i] == arr[j] && i != j) {
+                    count++;
+                    break; // no need to continue if a duplicate is found
                 }
             }
-            if(count==0){
-                System.out.println(arr[i]);
-                break;
+            if (count == 0) {
+                System.out.println("First non-repeating char: " + arr[i]);
+                return;
             }
         }
+        System.out.println("No non-repeating character found.");
     }
 
-//    private static void firstNonRepeatingCharWithCF(String str) {
-//        HashMap<Character, Integer> count = new HashMap<>();
-//        for (char ch : str.toCharArray()) {
-//            count.put(ch, count.getOrDefault(ch, 0) + 1);
-//        }
-//        for (char ch : str.toCharArray()) {
-//            if (count.get(ch) == 1) {
-//                System.out.println(ch);
-//                break;
-//            }
-//        }
-//    }
     public static void main(String[] args) {
-        String str = "gauravbanjaragreatforu";
+        String str = "fffjjooyfcdf";
         firstNonRepeatingCharWithoutCF(str);
-//        firstNonRepeatingCharWithCF(str);
     }
 }

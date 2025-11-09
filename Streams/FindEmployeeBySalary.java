@@ -3,6 +3,7 @@ package Streams;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class FindEmployeeBySalary {
@@ -19,8 +20,13 @@ public class FindEmployeeBySalary {
         List<Employe> sortedList = employes.stream()
                 .sorted(Comparator.comparing(Employe::getSalary).reversed())
                 .collect(Collectors.toList());
-
         System.out.println(sortedList);
+
+        Optional<Employe> first = employes.stream()
+                .sorted(Comparator.comparing(Employe::getSalary).reversed())
+                .skip(1)
+                .findFirst();
+        System.out.println(first);
 
     }
 }

@@ -17,15 +17,11 @@ public class MostFrequentElement {
 //    }
 
         int [] arr = {2, 3, 5, 3, 2, 3, 4, 2, 2};
-
-        // Create a HashMap to store frequency of each element
         Map<Integer, Integer> frequencyMap = new HashMap<>();
-
         for (int num : arr) {
             frequencyMap.put(num, frequencyMap.getOrDefault(num, 0) + 1);
         }
-
-        int ele = arr[0];
+        int ele = 0;
         int maxCount = 0;
 
         for (Map.Entry<Integer, Integer> entry : frequencyMap.entrySet()) {
@@ -35,7 +31,7 @@ public class MostFrequentElement {
             }
         }
 
-        System.out.println("Element repeating the most is : " + ele);
-        System.out.println("Frequency: " + maxCount);
+        System.out.println("Element repeating the most is : " + ele+ " Frequency: " + maxCount);
+        System.out.println();
     }
 }

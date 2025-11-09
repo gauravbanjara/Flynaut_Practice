@@ -6,7 +6,7 @@ public class ArithMaticExceptionEG {
         try{
             System.out.println(n/0);
         }catch (ArithmeticException e) {
-          throw new ArithmeticException("Can't Divide by zero");
+            System.out.println(e.getMessage());
         }
         System.out.println("GAurav JAdhav");
     }

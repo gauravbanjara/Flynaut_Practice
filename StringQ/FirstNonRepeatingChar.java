@@ -2,17 +2,20 @@ package StringQ;
 
 public class FirstNonRepeatingChar {
     public static void main(String[] args) {
-        String str = "jadhav gaurav";
-        char[] ch = str.toCharArray();
-        for (int i = 0; i < ch.length-1; i++) {
+        String str = "jadhavjjgaurav";
+        char[] arr = str.toCharArray();
+        for (int i = 0; i < arr.length; i++) {
             int count = 0;
-            for (int j = i+1; j < ch.length; j++) {
-                if (ch[i] == ch[j])
+            for (int j = 0; j < arr.length; j++) {
+                if (arr[i] == arr[j] && i!=j) {
                     count++;
+                    break;
+                }
             }
-            if (count == 0)
-                System.out.println(ch[i]);
-            break;
+            if (count == 0){
+                System.out.println(arr[i]);
+                break;
+            }
         }
     }
 }

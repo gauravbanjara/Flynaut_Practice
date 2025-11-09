@@ -12,5 +12,6 @@ public class OddEven {
                 .filter(n -> n % 2 == 0)
                 .collect(Collectors.toList());
         System.out.println(even);
+
     }
 }

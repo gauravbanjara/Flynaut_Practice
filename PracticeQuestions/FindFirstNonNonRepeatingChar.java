@@ -4,13 +4,24 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class FindFirstNonNonRepeatingChar  {
-
     public static void findFirstNonRepeatingChar(String str){
+        for (int i = 0; i < str.length()-1; i++) {
+             int count = 0;
+            for (int j = i+1; j < str.length(); j++) {
+                if (str.charAt(i) == str.charAt(j)){
+                    count++;
+                }
+            }
+            if (count == 0){
+                System.out.println(str.charAt(i));
+                break;
+            }else
+                System.out.println("No non-repeating character found.");
 
+        }
     }
-
     public static void main(String[] args) {
-        String str = "gauravgokulbanjara";
+        String str = "aabbccnn";
         Map<Character, Integer> freqMap = new LinkedHashMap<>();
         for (char ch : str.toCharArray()) {
             freqMap.put(ch, freqMap.getOrDefault(ch, 0) + 1);
@@ -21,31 +32,8 @@ public class FindFirstNonNonRepeatingChar  {
                 return;
             }
         }
-
         System.out.println("No non-repeating character found.");
-
         findFirstNonRepeatingChar(str);
     }
 
-
 }
-
-
-//public class FindFirstNonNonRepeatingChar {
-//    public static void main(String[] args) {
-//        String str = "gauravgokulbanjara";
-//        char [] arr = str.toCharArray();
-//        for (int i = 0; i < arr.length-1; i++) {
-//             int count = 0;
-//            for (int j = i+1; j < str.length(); j++) {
-//                if (arr[i] == arr[j]){
-//                    count++;
-//                }
-//            }
-//            if (count == 0){
-//                System.out.println(arr[i]);
-//                 break;
-//            }
-//        }
-//    }
-//}
