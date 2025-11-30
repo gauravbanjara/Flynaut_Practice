@@ -5,23 +5,37 @@ import java.util.Map;
 
 public class FindFirstNonNonRepeatingChar  {
     public static void findFirstNonRepeatingChar(String str){
-        for (int i = 0; i < str.length()-1; i++) {
-             int count = 0;
-            for (int j = i+1; j < str.length(); j++) {
-                if (str.charAt(i) == str.charAt(j)){
+       char[] arr = str.toCharArray();
+       for (int i = 0; i < arr.length; i++) {
+            int count = 0;
+            for (int j = 0; j < arr.length; j++) {
+                if(arr[i] == arr[j] && i != j){
                     count++;
+                    break;
                 }
             }
-            if (count == 0){
-                System.out.println(str.charAt(i));
-                break;
-            }else
-                System.out.println("No non-repeating character found.");
-
+            if (count == 0)
+                System.out.println("Non repeating char : " + arr[i]);
+            break;
         }
+//        for (int i = 0; i < arr.length; i++) {
+//            int count = 0;
+//            for (int j = 0; j < arr.length; j++) {
+//                if (arr[i] == arr[j] && i!=j) {
+//                    count++;
+//                    break;
+//                }
+//            }
+//            if (count == 0){
+//                 System.out.println("Non repeating char : " + arr[i]);
+//                break;
+//            }
+//        }
     }
     public static void main(String[] args) {
-        String str = "aabbccnn";
+        String str = "jadhavjjgaurav";
+        findFirstNonRepeatingChar(str);
+
         Map<Character, Integer> freqMap = new LinkedHashMap<>();
         for (char ch : str.toCharArray()) {
             freqMap.put(ch, freqMap.getOrDefault(ch, 0) + 1);
@@ -33,7 +47,5 @@ public class FindFirstNonNonRepeatingChar  {
             }
         }
         System.out.println("No non-repeating character found.");
-        findFirstNonRepeatingChar(str);
     }
-
 }

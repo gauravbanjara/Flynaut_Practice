@@ -2,7 +2,7 @@ package StringQ;
 
 public class FirstNonRepeatingChar {
     public static void main(String[] args) {
-        String str = "jadhavjjgaurav";
+        String str = "aabbkjliwugsmutccnn";
         char[] arr = str.toCharArray();
         for (int i = 0; i < arr.length; i++) {
             int count = 0;
@@ -13,7 +13,7 @@ public class FirstNonRepeatingChar {
                 }
             }
             if (count == 0){
-                System.out.println(arr[i]);
+                System.out.println("Non repeating char : " + arr[i]);
                 break;
             }
         }

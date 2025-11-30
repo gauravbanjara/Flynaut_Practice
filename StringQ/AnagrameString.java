@@ -5,7 +5,12 @@ import java.util.Arrays;
 public class AnagrameString {
     public static void main(String[] args) {
         String str1 = "silent";
-        String str2 = "listen";
+        String str2 = "listekn";
+
+        if(str1.length() != str2.length()) {
+            System.out.println("Strings not have same length");
+            return;
+        }
 
         char [] arr1 = str1.toCharArray();
         char [] arr2 = str2.toCharArray();
